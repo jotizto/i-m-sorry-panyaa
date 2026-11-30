@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I’m sorry 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#ffe8ee; --card:#fff8f3; --ink:#6b2442; --soft:#a4607a;
+  --rose:#ff6f9c; --rose-ink:#fff; --butter:#ffe29a; --line:#ffc2d4;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#2a1220; --card:#3a1b2d; --ink:#ffe3ec; --soft:#e4a9bf;
+    --rose:#ff7fa8; --rose-ink:#3a0f22; --butter:#ffd37a; --line:#6b3550;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2a1220; --card:#3a1b2d; --ink:#ffe3ec; --soft:#e4a9bf;
+  --rose:#ff7fa8; --rose-ink:#3a0f22; --butter:#ffd37a; --line:#6b3550;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+  font-family:"Fredoka","Nunito","Trebuchet MS",system-ui,sans-serif;
+  line-height:1.5; display:flex; justify-content:center; overflow-x:hidden;
+  background-image:radial-gradient(var(--line) 2px, transparent 2px);
+  background-size:28px 28px;
+}
+main{width:100%; max-width:30rem; padding:2rem 1.25rem 4rem; text-align:center}
+.face{font-size:5.5rem; line-height:1; margin:1rem 0 .25rem; display:inline-block; animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+h1{font-size:2.4rem; line-height:1.15; margin:.25rem 0 .5rem; font-weight:600}
+.lead{color:var(--soft); font-size:1.1rem; margin:0 auto 2rem; max-width:22rem}
+.note{
+  background:var(--card); border:2px dashed var(--line); border-radius:1.5rem;
+  padding:1.25rem 1.25rem 1.1rem; margin:0 0 1.25rem; text-align:left;
+  box-shadow:0 6px 0 var(--line);
+}
+.note:nth-of-type(odd){transform:rotate(-1.2deg)}
+.note:nth-of-type(even){transform:rotate(1.2deg)}
+.note h2{font-size:1.15rem; margin:0 0 .35rem; font-weight:600}
+.note p{margin:0; color:var(--soft)}
+.ask{margin-top:2.5rem}
+.ask h2{font-size:1.8rem; margin:0 0 1.25rem; font-weight:600}
+.btns{display:flex; gap:1rem; justify-content:center; align-items:center; min-height:4.5rem}
+button{
+  font:inherit; font-weight:600; border:0; cursor:pointer; border-radius:999px;
+  padding:.85rem 1.8rem; font-size:1.1rem; transition:transform .15s, font-size .15s;
+}
+button:focus-visible{outline:3px solid var(--butter); outline-offset:3px}
+#yes{background:var(--rose); color:var(--rose-ink); box-shadow:0 5px 0 rgba(0,0,0,.15)}
+#yes:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.15)}
+#no{background:var(--card); color:var(--soft); border:2px solid var(--line); transition:left .25s, top .25s}
+#no.run{position:fixed; z-index:5}
+.hint{color:var(--soft); font-size:.95rem; min-height:1.5rem; margin-top:1rem}
+.win{display:none; padding-top:1rem}
+.win .face{font-size:6rem}
+body.won .ask,body.won .notes{display:none}
+body.won .win{display:block}
+.heart{position:fixed; bottom:-2rem; pointer-events:none; animation:up linear forwards; z-index:9}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg); opacity:0}}
+@media (prefers-reduced-motion:reduce){.face{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="intro notes">
+    <div class="face" aria-hidden="true">🥺</div>
+    <h1>I’m really sorry, my love</h1>
+    <p class="lead">I made a tiny page because I wanted to say it properly. Please read it. I’ll wait right here.</p>
+
+    <section class="note">
+      <h2>You were right to be upset</h2>
+      <p>I hurt your feelings, and that was never okay. You deserved better from me.</p>
+    </section>
+    <section class="note">
+      <h2>I’m listening now</h2>
+      <p>No excuses, no defending myself. Just me, hearing you and caring about how you feel.</p>
+    </section>
+    <section class="note">
+      <h2>I’ll do better</h2>
+      <p>You mean the world to me, and I’m going to show it, not just say it. Whatever you’re going through right now or what you’re feeling, I’m always here for you and won’t ever leave you.</p>
+    </section>
+  </div>
+
+  <section class="ask">
+    <h2>Will you forgive me?</h2>
+    <div class="btns">
+      <button id="yes">Yes 💗</button>
+      <button id="no">No</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <section class="win" aria-live="polite">
+    <div class="face" aria-hidden="true">🥰</div>
+    <h1>Yay! Thank you!</h1>
+    <p class="lead">I love you so much. Come here, I owe you a very big hug and a very big snack. 🧸</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var yes=document.getElementById('yes'), no=document.getElementById('no'), hint=document.getElementById('hint');
+  var lines=['Hey, that button is shy 🙈','Nope, too slow!','Are you sure? 🥹','The yes button looks sad…','Pretty please? 🍓','It keeps running away! 😭'];
+  var dodges=0;
+  function dodge(e){
+    if(e&&e.preventDefault)e.preventDefault();
+    dodges++;
+    no.classList.add('run');
+    var w=window.innerWidth, h=window.innerHeight, bw=no.offsetWidth, bh=no.offsetHeight;
+    no.style.left=Math.max(8,Math.random()*(w-bw-16))+'px';
+    no.style.top=Math.max(8,Math.random()*(h-bh-16))+'px';
+    hint.textContent=lines[Math.min(dodges-1,lines.length-1)];
+    yes.style.fontSize=Math.min(1.1+dodges*0.18,2.2)+'rem';
+  }
+  no.addEventListener('mouseenter',dodge);
+  no.addEventListener('touchstart',dodge,{passive:false});
+  no.addEventListener('click',dodge);
+  yes.addEventListener('click',function(){
+    document.body.classList.add('won');
+    window.scrollTo(0,0);
+    var set=['💗','💖','💕','🍓','🧸','🌸'];
+    for(var i=0;i<36;i++){
+      var s=document.createElement('span');
+      s.className='heart';
+      s.textContent=set[i%set.length];
+      s.style.left=Math.random()*100+'vw';
+      s.style.fontSize=(1+Math.random()*1.5)+'rem';
+      s.style.animationDuration=(3+Math.random()*3)+'s';
+      s.style.animationDelay=(Math.random()*1.5)+'s';
+      document.body.appendChild(s);
+    }
+    no.style.display='none';
+  });
+})();
+</script>
+</body>
+</html>
